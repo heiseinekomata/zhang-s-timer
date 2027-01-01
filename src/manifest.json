@@ -1,0 +1,36 @@
+{
+  "manifest_version": 3,
+  "name": "料理天王计时器Zhang'sTimer",
+  "version": "0.01.2",
+  "author": "料理天王张",
+  "description": "料理天王计时器：掌握网页里的火候与流速，精准加速、慢炖与单页调度，可选内核虚拟时间模式。",
+  "permissions": ["storage", "debugger", "tabs"],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "料理天王计时器Zhang'sTimer",
+    "default_icon": "icon.png"
+  },
+  "options_page": "options.html",
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["clock-engine.js"],
+      "world": "MAIN",
+      "run_at": "document_start",
+      "all_frames": true,
+      "match_about_blank": true
+    },
+    {
+      "matches": ["<all_urls>"],
+      "js": ["bridge.js"],
+      "world": "ISOLATED",
+      "run_at": "document_start",
+      "all_frames": true,
+      "match_about_blank": true
+    }
+  ]
+}

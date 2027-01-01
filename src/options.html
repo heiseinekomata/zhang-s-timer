@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="options-body">
+  <h1>料理天王计时器</h1>
+  <p class="lead">全局默认火候、站点规则与调火范围。配置保存在本机，重启浏览器后照旧生效。</p>
+
+  <div class="card">
+    <p class="section-title">全局默认倍率（未单独定火候的站点使用）</p>
+    <div class="rate-grid" id="globalRateGrid" style="max-width:360px"></div>
+  </div>
+
+  <div class="card">
+    <p class="section-title">规则范围</p>
+    <div class="radio-group" id="ruleMode">
+      <label><input type="radio" name="ruleMode" value="all"> 全部站点生效</label>
+      <label><input type="radio" name="ruleMode" value="whitelist"> 仅白名单站点生效</label>
+      <label><input type="radio" name="ruleMode" value="blacklist"> 排除黑名单站点</label>
+    </div>
+
+    <p class="section-title" style="margin-top:16px">站点规则（支持 *.example.com）</p>
+    <ul class="site-list" id="siteList"></ul>
+    <p class="empty" id="emptySites" style="display:none">暂无站点规则</p>
+
+    <div class="add-form">
+      <input type="text" id="newHost" placeholder="例如 example.com 或 *.game.com">
+      <select id="newRate"></select>
+      <button class="primary-btn" id="addSite">添加</button>
+    </div>
+    <p class="hint">火候优先级：当前标签页手动档位 &gt; 站点独立倍率 &gt; 全局默认倍率；命中黑名单时该页不生效。</p>
+  </div>
+
+  <div class="card">
+    <p class="section-title">调火范围</p>
+    <div class="row">
+      <label for="animationsEnabled">CSS / Web Animations 同步变速</label>
+      <input type="checkbox" id="animationsEnabled">
+    </div>
+    <div class="row">
+      <label for="mediaEnabled">video / audio 跟随变速（可单独关闭）</label>
+      <input type="checkbox" id="mediaEnabled">
+    </div>
+    <div class="row">
+      <label for="workerEnabled">同源 Worker 火候延伸（失败静默回退）</label>
+      <input type="checkbox" id="workerEnabled">
+    </div>
+    <div class="row">
+      <label for="cdpEnabled">允许内核虚拟时间实验模式（需在 popup 对单页开启）</label>
+      <input type="checkbox" id="cdpEnabled">
+    </div>
+  </div>
+
+  <div class="card">
+    <p class="section-title">能力边界</p>
+    <p class="hint">可控：Date / performance.now / setTimeout / setInterval / requestAnimationFrame / requestIdleCallback / CSS 与 Web Animations / 媒体 playbackRate / 同源 Worker（尽力）。</p>
+    <p class="hint">不可控：操作系统时钟、浏览器 UI 与其他扩展、chrome:// 页面、服务端下发的时间戳、跨源 Worker、module Worker、Web Audio 内部调度、屏幕实际刷新率。</p>
+    <p class="hint">时钟接口已做原生化伪装（函数签名、toString、原型链与全局痕迹），用于减少页面误判；不做第三方反作弊对抗或服务端时间校验绕过。CDP 虚拟时间模式为实验性能力，可能触发页面授权弹窗、调试横幅或网络等待卡顿。</p>
+  </div>
+
+  <script src="shared.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

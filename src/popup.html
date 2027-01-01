@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="popup-body">
+  <div class="header">
+    <h1>料理天王计时器</h1>
+    <span class="sub">仅作用于当前标签页</span>
+  </div>
+
+  <div class="card">
+    <div class="status">
+      <div>
+        <div class="host" id="host">读取中...</div>
+        <span class="badge" id="mode">注入式</span>
+      </div>
+      <div class="rate" id="rate">1x</div>
+    </div>
+    <div class="row" style="margin-top:8px">
+      <label for="tabEnabled">本页开启火候调节</label>
+      <input type="checkbox" id="tabEnabled" checked>
+    </div>
+  </div>
+
+  <div class="card">
+    <p class="section-title">火候档位（时间倍率）</p>
+    <div class="rate-grid" id="rateGrid"></div>
+  </div>
+
+  <div class="card">
+    <p class="section-title">调火范围</p>
+    <div class="row">
+      <label for="animationsEnabled">动画火候同步（CSS / Web Animations）</label>
+      <input type="checkbox" id="animationsEnabled" checked>
+    </div>
+    <div class="row">
+      <label for="mediaEnabled">影音火候（video / audio）</label>
+      <input type="checkbox" id="mediaEnabled" checked>
+    </div>
+    <div class="row">
+      <label for="workerEnabled">同源 Worker 火候延伸（尽力）</label>
+      <input type="checkbox" id="workerEnabled" checked>
+    </div>
+    <div class="row">
+      <label for="cdpEnabled">内核虚拟火候（实验）</label>
+      <input type="checkbox" id="cdpEnabled">
+    </div>
+    <div class="warn" id="cdpWarn" style="display:none">
+      开启后每次附着都会弹出授权框并显示“正在调试”横幅；该模式按预算快进虚拟时间，遇网络等待可能卡顿，且与本页注入调速互斥。
+    </div>
+  </div>
+
+  <div class="footer">
+    <button class="link-btn" id="openOptions">站点规则与全局设置</button>
+    <button class="ghost-btn" id="resetTab">重置本页</button>
+  </div>
+
+  <script src="shared.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
